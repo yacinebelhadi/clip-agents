@@ -20,7 +20,7 @@ Use ffprobe via `python -c` or `tools/render.py frames`, and Read the frames. Re
 - **Hook and title** match what actually happens in the clip.
 
 ## Package each accepted clip
-Target folder: `output/<DATE>/<game-slug>/<NN>_<channel>_<short-slug>/`
+Target folder: `output/<DATE>/<game-slug>/<NN>_<channel>_<short-slug>/`. If the caller passes `OUTPUT_DIR` (the insight skill does), use `<OUTPUT_DIR>/<NN>_<channel>_<short-slug>/` instead and write the REPORT.md there; the rest is unchanged.
 - `clip.mp4` and `cover.jpg`, copied from the render
 - `post.txt`: readable, ready to copy-paste, with a section per platform (title, description, hashtags, pinned comment)
 - `metadata.json`: the moment, script, source URL, timestamps, score, layout and render notes
@@ -36,4 +36,9 @@ Write `output/<DATE>/<game-slug>/REPORT.md`:
 Append one line to `data/logs/runs.log`: `<iso> | <game> | <clips accepted>/<rendered> | <RUN_DIR>`.
 
 ## Cleanup
-If `cleanup_sources_after_run` is true, delete `RUN_DIR/sources/*` and `RUN_DIR/sections/*`. Keep the candidates, specs and renders' JSON for learning.
+1. **Record every packaged clip in the permanent clip history** (always, before any cleanup): `bin/py tools/history.py add --output output/<DATE>/<game-slug> --run <RUN_ID>`. This is what stops future runs from clipping the same moments again.
+2. Do NOT clean up sources yourself (see "Cleanup rule" at the end): the orchestrator does it once the final clip count is known.
+
+
+## Cleanup rule
+Do **not** run `history.py cleanup` yourself. The orchestrator cleans up only after the final count is known, because rejected clips may need replacement moments cut from the same sources (`fill_from_same_source`). Report how many clips were accepted versus `clips_per_run` so the orchestrator can top up.

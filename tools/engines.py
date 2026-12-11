@@ -29,6 +29,8 @@ VENDOR = ROOT / "vendor"
 def _cv2():
     try:
         import cv2  # noqa: PLC0415
+        import runmode  # noqa: PLC0415
+        cv2.setNumThreads(runmode.current()["cpu_threads"])
         return cv2
     except ImportError:
         sys.exit("[error] OpenCV missing: bin/py -m pip install 'opencv-python-headless<5'")
@@ -49,7 +51,7 @@ def cmd_facecam(a):
             continue
         gray = cv2.equalizeHist(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY))
         for (x, y, w, h) in casc.detectMultiScale(gray, 1.1, 6, minSize=(max(24, sh // 30),) * 2):
-            hits.append((x + w / 2, y + h / 2, w, h))
+            hits.append((float(x + w / 2), float(y + h / 2), int(w), int(h)))
     cap.release()
     if not hits:
         emit({"facecam": None, "source_size": [sw, sh], "reason": "no face found -> use layout blur/crop"})
@@ -117,6 +119,7 @@ def main():
     s = sub.add_parser("facetrack"); s.add_argument("--video", required=True); s.add_argument("--out", required=True)
     s.add_argument("--aspect", default="9:16"); s.set_defaults(fn=cmd_facetrack)
     s = sub.add_parser("status"); s.set_defaults(fn=cmd_status)
+    import runmode; runmode.apply_priority(); log(runmode.tag())
     a = p.parse_args(); a.fn(a)
 
 

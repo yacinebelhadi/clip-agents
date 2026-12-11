@@ -1,12 +1,405 @@
 {
-  "VALORANT":          { "aliases": ["valo"], "twitch": "VALORANT", "kick_category": "Valorant", "youtube_query": "valorant", "watchlist": [] },
-  "Counter-Strike 2":  { "aliases": ["cs2", "csgo", "counter-strike"], "twitch": "Counter-Strike", "kick_category": "Counter-Strike 2", "youtube_query": "cs2", "watchlist": [] },
-  "Fortnite":          { "aliases": [], "twitch": "Fortnite", "kick_category": "Fortnite", "youtube_query": "fortnite", "watchlist": [] },
-  "League of Legends": { "aliases": ["lol", "league"], "twitch": "League of Legends", "kick_category": "League of Legends", "youtube_query": "league of legends", "watchlist": [] },
-  "Minecraft":         { "aliases": [], "twitch": "Minecraft", "kick_category": "Minecraft", "youtube_query": "minecraft", "watchlist": [] },
-  "GTA V":             { "aliases": ["gta", "gta 5", "gta rp"], "twitch": "Grand Theft Auto V", "kick_category": "GTA V", "youtube_query": "gta rp", "watchlist": [] },
-  "Warzone":           { "aliases": ["cod", "call of duty"], "twitch": "Call of Duty: Warzone", "kick_category": "Call of Duty: Warzone", "youtube_query": "warzone", "watchlist": [] },
-  "Apex Legends":      { "aliases": ["apex"], "twitch": "Apex Legends", "kick_category": "Apex Legends", "youtube_query": "apex legends", "watchlist": [] },
-  "Rust":              { "aliases": [], "twitch": "Rust", "kick_category": "Rust", "youtube_query": "rust game", "watchlist": [] },
-  "Marvel Rivals":     { "aliases": ["rivals"], "twitch": "Marvel Rivals", "kick_category": "Marvel Rivals", "youtube_query": "marvel rivals", "watchlist": [] }
+  "VALORANT": {
+    "aliases": [
+      "valo"
+    ],
+    "twitch": "VALORANT",
+    "kick_category": "Valorant",
+    "youtube_query": "valorant",
+    "watchlist": []
+  },
+  "Counter-Strike 2": {
+    "aliases": [
+      "cs2",
+      "csgo",
+      "counter-strike"
+    ],
+    "twitch": "Counter-Strike",
+    "kick_category": "Counter-Strike 2",
+    "youtube_query": "cs2",
+    "watchlist": [
+      {
+        "platform": "twitch",
+        "channel": "fl0m",
+        "added": "2026-11-21",
+        "note": "WebSearch Nov 2026: streamscharts/win.gg top CS2 creators; langs: gaules=pt, s1mple=ru/en, others en"
+      },
+      {
+        "platform": "twitch",
+        "channel": "anomaly",
+        "added": "2026-11-21",
+        "note": "WebSearch Nov 2026: streamscharts/win.gg top CS2 creators; langs: gaules=pt, s1mple=ru/en, others en"
+      },
+      {
+        "platform": "twitch",
+        "channel": "ohnepixel",
+        "added": "2026-11-21",
+        "note": "WebSearch Nov 2026: streamscharts/win.gg top CS2 creators; langs: gaules=pt, s1mple=ru/en, others en"
+      },
+      {
+        "platform": "twitch",
+        "channel": "gaules",
+        "added": "2026-11-21",
+        "note": "WebSearch Nov 2026: streamscharts/win.gg top CS2 creators; langs: gaules=pt, s1mple=ru/en, others en"
+      },
+      {
+        "platform": "twitch",
+        "channel": "s1mple",
+        "added": "2026-11-21",
+        "note": "WebSearch Nov 2026: streamscharts/win.gg top CS2 creators; langs: gaules=pt, s1mple=ru/en, others en"
+      },
+      {
+        "platform": "twitch",
+        "channel": "dima_wallhacks",
+        "added": "2026-11-21",
+        "note": "WebSearch Nov 2026: streamscharts/win.gg top CS2 creators; langs: gaules=pt, s1mple=ru/en, others en"
+      },
+      {
+        "platform": "twitch",
+        "channel": "shroud",
+        "added": "2026-11-21",
+        "note": "WebSearch Nov 2026: streamscharts/win.gg top CS2 creators; langs: gaules=pt, s1mple=ru/en, others en"
+      },
+      {
+        "platform": "twitch",
+        "channel": "stewie2k",
+        "added": "2026-11-21",
+        "note": "WebSearch Nov 2026: streamscharts/win.gg top CS2 creators; langs: gaules=pt, s1mple=ru/en, others en"
+      },
+      {
+        "platform": "twitch",
+        "channel": "skadoodle",
+        "added": "2026-11-21",
+        "note": "WebSearch Nov 2026: streamscharts/win.gg top CS2 creators; langs: gaules=pt, s1mple=ru/en, others en"
+      },
+      {
+        "platform": "twitch",
+        "channel": "n0thing",
+        "added": "2026-11-21",
+        "note": "WebSearch Nov 2026: streamscharts/win.gg top CS2 creators; langs: gaules=pt, s1mple=ru/en, others en"
+      },
+      {
+        "platform": "twitch",
+        "channel": "tarik",
+        "added": "2026-11-21",
+        "note": "WebSearch Nov 2026: streamscharts/win.gg top CS2 creators; langs: gaules=pt, s1mple=ru/en, others en"
+      }
+    ]
+  },
+  "Fortnite": {
+    "aliases": [],
+    "twitch": "Fortnite",
+    "kick_category": "Fortnite",
+    "youtube_query": "fortnite",
+    "watchlist": []
+  },
+  "League of Legends": {
+    "aliases": [
+      "lol",
+      "league"
+    ],
+    "twitch": "League of Legends",
+    "kick_category": "League of Legends",
+    "youtube_query": "league of legends",
+    "watchlist": []
+  },
+  "Minecraft": {
+    "aliases": [],
+    "twitch": "Minecraft",
+    "kick_category": "Minecraft",
+    "youtube_query": "minecraft",
+    "watchlist": []
+  },
+  "GTA V": {
+    "aliases": [
+      "gta",
+      "gta 5",
+      "gta rp",
+      "gtarp"
+    ],
+    "twitch": "Grand Theft Auto V",
+    "kick_category": "GTA V",
+    "youtube_query": "gta rp",
+    "watchlist": [
+      {
+        "platform": "twitch",
+        "channel": "buddha",
+        "added": "2026-11-20",
+        "note": "GTA RP/NoPixel English streamers 2026-11-20"
+      },
+      {
+        "platform": "twitch",
+        "channel": "kyle",
+        "added": "2026-11-20",
+        "note": "GTA RP/NoPixel English streamers 2026-11-20"
+      },
+      {
+        "platform": "twitch",
+        "channel": "xqc",
+        "added": "2026-11-20",
+        "note": "GTA RP/NoPixel English streamers 2026-11-20"
+      },
+      {
+        "platform": "twitch",
+        "channel": "valkyrae",
+        "added": "2026-11-20",
+        "note": "GTA RP/NoPixel English streamers 2026-11-20"
+      },
+      {
+        "platform": "twitch",
+        "channel": "sykkuno",
+        "added": "2026-11-20",
+        "note": "GTA RP/NoPixel English streamers 2026-11-20"
+      },
+      {
+        "platform": "twitch",
+        "channel": "penta",
+        "added": "2026-11-20",
+        "note": "GTA RP/NoPixel English streamers 2026-11-20"
+      },
+      {
+        "platform": "twitch",
+        "channel": "vanillamace",
+        "added": "2026-11-20",
+        "note": "GTA RP/NoPixel English streamers 2026-11-20"
+      }
+    ]
+  },
+  "Warzone": {
+    "aliases": [
+      "cod",
+      "call of duty"
+    ],
+    "twitch": "Call of Duty: Warzone",
+    "kick_category": "Call of Duty: Warzone",
+    "youtube_query": "warzone",
+    "watchlist": []
+  },
+  "Apex Legends": {
+    "aliases": [
+      "apex"
+    ],
+    "twitch": "Apex Legends",
+    "kick_category": "Apex Legends",
+    "youtube_query": "apex legends",
+    "watchlist": []
+  },
+  "Rust": {
+    "aliases": [],
+    "twitch": "Rust",
+    "kick_category": "Rust",
+    "youtube_query": "rust game",
+    "watchlist": []
+  },
+  "Marvel Rivals": {
+    "aliases": [
+      "rivals"
+    ],
+    "twitch": "Marvel Rivals",
+    "kick_category": "Marvel Rivals",
+    "youtube_query": "marvel rivals",
+    "watchlist": []
+  },
+  "GTA VI": {
+    "aliases": [
+      "gta 6",
+      "gta vi",
+      "gta6",
+      "grand theft auto vi"
+    ],
+    "twitch": "Grand Theft Auto VI",
+    "kick_category": "Grand Theft Auto VI",
+    "youtube_query": "gta 6 live",
+    "watchlist": [
+      {
+        "platform": "youtube",
+        "channel": "https://www.youtube.com/channel/UCWsDFcIhY2DBi3GB5uykGXA",
+        "added": "2026-11-19",
+        "note": "GTA 6 launch streams 2026-11-19 (Speed, Jynxzi, TGG, Typical Gamer, Fanum, Kreek, Flow Games-PT)"
+      },
+      {
+        "platform": "youtube",
+        "channel": "https://www.youtube.com/channel/UCjiXtODGCCulmhwypZAWSag",
+        "added": "2026-11-19",
+        "note": "GTA 6 launch streams 2026-11-19 (Speed, Jynxzi, TGG, Typical Gamer, Fanum, Kreek, Flow Games-PT)"
+      },
+      {
+        "platform": "youtube",
+        "channel": "https://www.youtube.com/channel/UC72PuhDwKtZ5MikpGNhPAtA",
+        "added": "2026-11-19",
+        "note": "GTA 6 launch streams 2026-11-19 (Speed, Jynxzi, TGG, Typical Gamer, Fanum, Kreek, Flow Games-PT)"
+      },
+      {
+        "platform": "youtube",
+        "channel": "https://www.youtube.com/channel/UC2wKfjlioOCLP4xQMOWNcgg",
+        "added": "2026-11-19",
+        "note": "GTA 6 launch streams 2026-11-19 (Speed, Jynxzi, TGG, Typical Gamer, Fanum, Kreek, Flow Games-PT)"
+      },
+      {
+        "platform": "youtube",
+        "channel": "https://www.youtube.com/channel/UCP45EebTGl1ISj2DX33A2Rg",
+        "added": "2026-11-19",
+        "note": "GTA 6 launch streams 2026-11-19 (Speed, Jynxzi, TGG, Typical Gamer, Fanum, Kreek, Flow Games-PT)"
+      },
+      {
+        "platform": "youtube",
+        "channel": "https://www.youtube.com/channel/UCv0xclBIBkDTPoGhwEF2AZA",
+        "added": "2026-11-19",
+        "note": "GTA 6 launch streams 2026-11-19 (Speed, Jynxzi, TGG, Typical Gamer, Fanum, Kreek, Flow Games-PT)"
+      },
+      {
+        "platform": "youtube",
+        "channel": "https://www.youtube.com/channel/UCUZfhX79dQrJvAgYefiXCCA",
+        "added": "2026-11-19",
+        "note": "GTA 6 launch streams 2026-11-19 (Speed, Jynxzi, TGG, Typical Gamer, Fanum, Kreek, Flow Games-PT)"
+      },
+      {
+        "platform": "twitch",
+        "channel": "ishowspeed",
+        "added": "2026-11-19",
+        "note": "big English variety streamers likely on GTA 6 (unverified)"
+      },
+      {
+        "platform": "twitch",
+        "channel": "jynxzi",
+        "added": "2026-11-19",
+        "note": "big English variety streamers likely on GTA 6 (unverified)"
+      },
+      {
+        "platform": "twitch",
+        "channel": "timthetatman",
+        "added": "2026-11-19",
+        "note": "big English variety streamers likely on GTA 6 (unverified)"
+      },
+      {
+        "platform": "twitch",
+        "channel": "kaicenat",
+        "added": "2026-11-19",
+        "note": "big English variety streamers likely on GTA 6 (unverified)"
+      },
+      {
+        "platform": "twitch",
+        "channel": "xqc",
+        "added": "2026-11-19",
+        "note": "big English variety streamers likely on GTA 6 (unverified)"
+      },
+      {
+        "platform": "kick",
+        "channel": "adinross",
+        "added": "2026-11-19",
+        "note": "big English variety streamers likely on GTA 6 (unverified)"
+      }
+    ]
+  },
+  "GTA RP France": {
+    "aliases": [
+      "gta rp france",
+      "gtarp france",
+      "gta rp fr",
+      "gta rp francais",
+      "gta rp français"
+    ],
+    "twitch": "Grand Theft Auto V",
+    "kick_category": "GTA V",
+    "youtube_query": "gta rp france",
+    "language": "fr",
+    "watchlist": [
+      {
+        "platform": "twitch",
+        "channel": "lezaaaayz",
+        "added": "2026-11-21",
+        "note": "FR GTA RP: lezaaaayz/aenot/liberto/twincytv/kameto = Flashback server; kayseroff/warzox = Pixelar WL; byketama = Wave WL (small). Big FR names (jltomy, aminematue, cameliaaa92, kameto) were on GTA VI in Nov 2026, check titles for RP. 2026-11-21"
+      },
+      {
+        "platform": "twitch",
+        "channel": "aenot",
+        "added": "2026-11-21",
+        "note": "FR GTA RP: lezaaaayz/aenot/liberto/twincytv/kameto = Flashback server; kayseroff/warzox = Pixelar WL; byketama = Wave WL (small). Big FR names (jltomy, aminematue, cameliaaa92, kameto) were on GTA VI in Nov 2026, check titles for RP. 2026-11-21"
+      },
+      {
+        "platform": "twitch",
+        "channel": "liberto",
+        "added": "2026-11-21",
+        "note": "FR GTA RP: lezaaaayz/aenot/liberto/twincytv/kameto = Flashback server; kayseroff/warzox = Pixelar WL; byketama = Wave WL (small). Big FR names (jltomy, aminematue, cameliaaa92, kameto) were on GTA VI in Nov 2026, check titles for RP. 2026-11-21"
+      },
+      {
+        "platform": "twitch",
+        "channel": "twincytv",
+        "added": "2026-11-21",
+        "note": "FR GTA RP: lezaaaayz/aenot/liberto/twincytv/kameto = Flashback server; kayseroff/warzox = Pixelar WL; byketama = Wave WL (small). Big FR names (jltomy, aminematue, cameliaaa92, kameto) were on GTA VI in Nov 2026, check titles for RP. 2026-11-21"
+      },
+      {
+        "platform": "twitch",
+        "channel": "kayseroff",
+        "added": "2026-11-21",
+        "note": "FR GTA RP: lezaaaayz/aenot/liberto/twincytv/kameto = Flashback server; kayseroff/warzox = Pixelar WL; byketama = Wave WL (small). Big FR names (jltomy, aminematue, cameliaaa92, kameto) were on GTA VI in Nov 2026, check titles for RP. 2026-11-21"
+      },
+      {
+        "platform": "twitch",
+        "channel": "warzox_wzx",
+        "added": "2026-11-21",
+        "note": "FR GTA RP: lezaaaayz/aenot/liberto/twincytv/kameto = Flashback server; kayseroff/warzox = Pixelar WL; byketama = Wave WL (small). Big FR names (jltomy, aminematue, cameliaaa92, kameto) were on GTA VI in Nov 2026, check titles for RP. 2026-11-21"
+      },
+      {
+        "platform": "twitch",
+        "channel": "byketama",
+        "added": "2026-11-21",
+        "note": "FR GTA RP: lezaaaayz/aenot/liberto/twincytv/kameto = Flashback server; kayseroff/warzox = Pixelar WL; byketama = Wave WL (small). Big FR names (jltomy, aminematue, cameliaaa92, kameto) were on GTA VI in Nov 2026, check titles for RP. 2026-11-21"
+      },
+      {
+        "platform": "twitch",
+        "channel": "kamet0",
+        "added": "2026-11-21",
+        "note": "FR GTA RP: lezaaaayz/aenot/liberto/twincytv/kameto = Flashback server; kayseroff/warzox = Pixelar WL; byketama = Wave WL (small). Big FR names (jltomy, aminematue, cameliaaa92, kameto) were on GTA VI in Nov 2026, check titles for RP. 2026-11-21"
+      },
+      {
+        "platform": "twitch",
+        "channel": "jltomy",
+        "added": "2026-11-21",
+        "note": "FR GTA RP: lezaaaayz/aenot/liberto/twincytv/kameto = Flashback server; kayseroff/warzox = Pixelar WL; byketama = Wave WL (small). Big FR names (jltomy, aminematue, cameliaaa92, kameto) were on GTA VI in Nov 2026, check titles for RP. 2026-11-21"
+      },
+      {
+        "platform": "twitch",
+        "channel": "aminematue",
+        "added": "2026-11-21",
+        "note": "FR GTA RP: lezaaaayz/aenot/liberto/twincytv/kameto = Flashback server; kayseroff/warzox = Pixelar WL; byketama = Wave WL (small). Big FR names (jltomy, aminematue, cameliaaa92, kameto) were on GTA VI in Nov 2026, check titles for RP. 2026-11-21"
+      },
+      {
+        "platform": "twitch",
+        "channel": "cameliaaa92",
+        "added": "2026-11-21",
+        "note": "FR GTA RP: lezaaaayz/aenot/liberto/twincytv/kameto = Flashback server; kayseroff/warzox = Pixelar WL; byketama = Wave WL (small). Big FR names (jltomy, aminematue, cameliaaa92, kameto) were on GTA VI in Nov 2026, check titles for RP. 2026-11-21 | 2026-11-26: woman streamer (facecam checked), FiveM RP again on Twitch VODs"
+      },
+      {
+        "platform": "twitch",
+        "channel": "fana",
+        "added": "2026-11-26",
+        "note": "FR GTA RP, public Twitch VODs (tested 2026-11-26): fana = Flashback V6 police, Kalluya = Pixelar WL, both facecam"
+      },
+      {
+        "platform": "twitch",
+        "channel": "kalluya",
+        "added": "2026-11-26",
+        "note": "FR GTA RP, public Twitch VODs (tested 2026-11-26): fana = Flashback V6 police, Kalluya = Pixelar WL, both facecam | 2026-11-26: woman streamer (facecam checked), female character Lilith Weez"
+      },
+      {
+        "platform": "youtube",
+        "channel": "https://www.youtube.com/channel/UCdDx14C-3_wgfrWMOTblsyw",
+        "added": "2026-11-26",
+        "note": "FR GTA RP public YouTube replays: TwincyVOD (Flashback), Hinora (Pixelar), Domingo Replay; YouTube bot-check blocked downloads on 2026-11-26"
+      },
+      {
+        "platform": "youtube",
+        "channel": "https://www.youtube.com/channel/UCOEFg-Eqsfv9XDLx1rPwIHg",
+        "added": "2026-11-26",
+        "note": "FR GTA RP public YouTube replays: TwincyVOD (Flashback), Hinora (Pixelar), Domingo Replay; YouTube bot-check blocked downloads on 2026-11-26"
+      },
+      {
+        "platform": "youtube",
+        "channel": "https://www.youtube.com/channel/UCfAV0Lg4IPzZyRQq_Nh-5KA",
+        "added": "2026-11-26",
+        "note": "FR GTA RP public YouTube replays: TwincyVOD (Flashback), Hinora (Pixelar), Domingo Replay; YouTube bot-check blocked downloads on 2026-11-26"
+      }
+    ]
+  }
 }

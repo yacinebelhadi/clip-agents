@@ -15,6 +15,9 @@ for /f %%i in ('powershell -NoProfile -Command "Get-Date -Format yyyy-MM-dd_HHmm
 if not exist data\logs mkdir data\logs
 set "LOG=data\logs\run_%STAMP%.log"
 
+REM ---- run mode banner: add mode=subscription^|gpu^|gpu+cpu^|auto to the arguments ----
+call bin\py.bat tools\runmode.py show --argv %* >nul
+
 echo.
 echo  ================================================
 echo   Autonomous clip run for: %GAME%
@@ -24,7 +27,7 @@ echo   Keep this window open - it takes 30-180 min.
 echo  ================================================
 echo.
 
-claude -p "/clip-run %GAME% %~2 %~3" --permission-mode acceptEdits --output-format text > "%LOG%" 2>&1
+claude -p "/clip-run %GAME% %~2 %~3 %~4" --permission-mode acceptEdits --output-format text > "%LOG%" 2>&1
 type "%LOG%"
 echo.
 echo  Done. Opening output folder...

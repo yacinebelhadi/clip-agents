@@ -20,7 +20,7 @@ Working dir: the `clipping` folder (project root, already the current directory)
    - Add them with `bin/py tools/scout.py watch --game "<GAME>" --add twitch:<login> kick:<slug> youtube:https://www.youtube.com/@<handle> --note "<why>"`.
    - Aim for 10–20 channels across platforms.
 3. **Live snapshot:** `bin/py tools/scout.py live --game "<GAME>" --check-live --limit 25`.
-4. **Choose this run's sources.** Use up to `max_streamers_per_run` streamers and rank them by: live now > big audience > clippable style (loud reactions, high skill, funny, drama) > not clipped recently. To check recency, skip VOD URLs that `bin/py tools/fetch.py seen --url <vod>` reports as seen.
+4. **Choose this run's sources.** Use up to `max_streamers_per_run` streamers and rank them by: live now > big audience > clippable style (loud reactions, high skill, funny, drama) > not clipped recently. To check recency, skip VOD URLs that `bin/py tools/fetch.py seen --url <vod>` reports as `seen: true`. A partly scanned VOD reports `seen: false` with an `unscanned` list of [from, to] seconds: it's still usable, so put that range in the source's `why` and as `scan_from` / `scan_to` so the moment-hunter scans only the new part.
    - **Live sources:** only if `use_live_recording` is true, at most `max_parallel_live_recordings`, and only for channels that are live right now.
    - **VOD sources:** for each chosen streamer, list recent VODs with `bin/py tools/scout.py vods --platform <p> --channel <c> --limit 5`. Pick the most recent unseen VOD that is the right game and at least 30 minutes long.
 5. Write `RUN_DIR/01_sources.json`:

@@ -1,0 +1,242 @@
+{
+  "game": "GTA VI",
+  "date": "2026-11-19",
+  "count": 25,
+  "notes": [
+    "twitch: no API keys -> using watchlist",
+    "kick: no API keys -> using watchlist"
+  ],
+  "by_platform": {
+    "twitch": 0,
+    "youtube": 25,
+    "kick": 0
+  },
+  "streamers": [
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UCWsDFcIhY2DBi3GB5uykGXA",
+      "name": "IShowSpeed",
+      "viewers": 146203,
+      "title": "\ud83d\udd34PLAYING GTA 6 EARLY ACCESS GAMEPLAY GET IN HERE!",
+      "url": "https://www.youtube.com/watch?v=qSyo5d-dVzA",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UCjiXtODGCCulmhwypZAWSag",
+      "name": "Jynxzi",
+      "viewers": 38824,
+      "title": "PLAYING GTA 6 FOR THE FIRST TIME",
+      "url": "https://www.youtube.com/watch?v=k3esjgmbphQ",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UC72PuhDwKtZ5MikpGNhPAtA",
+      "name": "TGG",
+      "viewers": 18014,
+      "title": "GTA 6 LAUNCH STREAM! Playing GTA 6 for the First Time",
+      "url": "https://www.youtube.com/watch?v=45FqURpMNCs",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UCUZfhX79dQrJvAgYefiXCCA",
+      "name": "Flow Games",
+      "viewers": 15135,
+      "title": "MAIS GTA 6, GAMEPLAY 24 HORAS SEM PARAR (PARTE 2) - #flowgames",
+      "url": "https://www.youtube.com/watch?v=2H9eY2qgYyY",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UC2wKfjlioOCLP4xQMOWNcgg",
+      "name": "Typical Gamer",
+      "viewers": 10967,
+      "title": "\ud83d\udd34 LIVE! - GTA 6 EARLY ACCESS with TYPICAL GAMER! (PS5 PRO)",
+      "url": "https://www.youtube.com/watch?v=HzzzoomJ-Os",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UCP45EebTGl1ISj2DX33A2Rg",
+      "name": "Fanum Live",
+      "viewers": 7575,
+      "title": "\ud83d\udfe2 GTA 6 EARLY PLAYTHROUGH \ud83d\udfe2 OMG \ud83d\udfe2 ITS FINALLY HERE \ud83d\udfe2 DAY 1 \ud83d\udfe2 LETS GO \ud83d\udfe2 AHHHHHH \ud83d\udfe2",
+      "url": "https://www.youtube.com/watch?v=fliXiEBMRcM",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UCv0xclBIBkDTPoGhwEF2AZA",
+      "name": "Kreek",
+      "viewers": 5972,
+      "title": "GTA 6 LIVE (FULL GAME) GIVEAWAYS | DAY 1 (PART 2)",
+      "url": "https://www.youtube.com/watch?v=QwJ3cLNEqCE",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UCf05lbyRqMB7fR1CevJNlTg",
+      "name": "CREATIVE",
+      "viewers": 5122,
+      "title": "\ud83d\udd34 JUGANDO GTA 6 EN DIRECTO  (juego completo) PARTE 2",
+      "url": "https://www.youtube.com/watch?v=FJ1luW3rf0Y",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UCwVJr6R-2Hbezs5Ur4zmcLw",
+      "name": "Fresh Spawns",
+      "viewers": 3416,
+      "title": "\ud83d\udd34 LIVE - First Look at GTA 6! (24 Hour GTA Stream)",
+      "url": "https://www.youtube.com/watch?v=Mw4MrVRO_co",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UC9q7SVpXWT-ARQQreqyqRug",
+      "name": "Nemsk",
+      "viewers": 3166,
+      "title": "GTA 6 GAMEPLAY - Full Game Walkthrough LIVE",
+      "url": "https://www.youtube.com/watch?v=D4LGiYvSriQ",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UCzwI8CbR-6rh4UdoiyYLFXQ",
+      "name": "LuxeDude",
+      "viewers": 2709,
+      "title": "\ud83d\udd34GTA 6 LIVE - Free Roam Gameplay & Exploring the Map! (No Spoilers)",
+      "url": "https://www.youtube.com/watch?v=2EaoIgWAW5g",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UCRCMNm2I4tM4BTmNSboc4QA",
+      "name": "Domingo",
+      "viewers": 2471,
+      "title": "C'EST PARTI POUR GTA VI !",
+      "url": "https://www.youtube.com/watch?v=d5_JJ37QNFc",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UCboqh2MKjzK0cFZpX1sB-NQ",
+      "name": "Atom Guy",
+      "viewers": 680,
+      "title": "GTA 6 \ud83d\udd34 24 HOURS LIVE \u2013 THE WAIT IS FINALLY OVER! \ud83d\ude2d | Atom Guy",
+      "url": "https://www.youtube.com/watch?v=iaOYOG2IEJw",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UCprWC5gZXAZ6M5V--ZtmTvw",
+      "name": "JV - Jeux Vid\u00e9o",
+      "viewers": 676,
+      "title": "ON JOUE \u00c0 GTA 6 ! D\u00e9couverte de l'open world de la d\u00e9cennie SANS SPOILER ! \ud83d\udd34 MARATHON GTA",
+      "url": "https://www.youtube.com/watch?v=YvHCWvVVSYw",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UChHnNhkiCmDk6WG3_AEiAaA",
+      "name": "Speros",
+      "viewers": 642,
+      "title": "\ud83d\udd34 OFFiCiAL GTA 6 LiVE GAMEPLAY LAUNCH: FIRST GTA 6 GAMEPLAY PART 1 (PS5 Pro 2K 60FPS)",
+      "url": "https://www.youtube.com/watch?v=_20FLSP9qb4",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UC8OfsT5zGjcRjidyBuqHwSQ",
+      "name": "AllissonGOD",
+      "viewers": 624,
+      "title": "\ud83d\udea8AO VIVO GTA 6 LIBERADO! COME\u00c7OU A GAMEPLAY!! (LIVE DE 24 HORAS) #gta6",
+      "url": "https://www.youtube.com/watch?v=tWLrtfY7I6w",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UC7halSF5pUKncrgyMhDijSQ",
+      "name": "AhrensburgAlex",
+      "viewers": 549,
+      "title": "\ud83d\udd34 GTA 6 RELEASE STREAM! \ud83d\udd25 Die ersten Stunden in VICE CITY! (GTA VI PS5 Gameplay Deutsch)",
+      "url": "https://www.youtube.com/watch?v=jvEmpGEnSU8",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UCPt41nVZoMm0A3_YFy4l3BQ",
+      "name": "ZetFarTV",
+      "viewers": 501,
+      "title": "\ud83d\udd34 Je D\u00c9COUVRE GTA VI ! \ud83d\ude32",
+      "url": "https://www.youtube.com/watch?v=iDNFHy8tHPI",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UCoT7FaR2QO-YSplT4N5UIbg",
+      "name": "IceManIsaac",
+      "viewers": 491,
+      "title": "\ud83d\udd34 [4K60] GTA 6 Launch + Console Giveaways, New Website, and More",
+      "url": "https://www.youtube.com/watch?v=CBdwNDEBsa4",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UCW7BPvFaeiqMCYcNkOAhkxQ",
+      "name": "Maximum",
+      "viewers": 332,
+      "title": "GTA 6 live from new zealand(real)",
+      "url": "https://www.youtube.com/watch?v=DQY_ELInP60",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UCPHWVzGcW-iozudjp8U984g",
+      "name": "Portland Andy",
+      "viewers": 191,
+      "title": "GTA VI Live Gameplay on Kick Tonight at 9 PM PST",
+      "url": "https://www.youtube.com/watch?v=3ZIDrM9gftA",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UC5RVhmaz4ev-gsjsTbrxHpg",
+      "name": "Qucee Live",
+      "viewers": 188,
+      "title": "GTA 6 LIVE",
+      "url": "https://www.youtube.com/watch?v=-4NrL2CmWys",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UCle3jFp8Ct7IXy4IsZLo_Sg",
+      "name": "Artthur Lima",
+      "viewers": 163,
+      "title": "LIVE GTA VI ARTHUR LIMA",
+      "url": "https://www.youtube.com/watch?v=v06kfeTp0Rs",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UCdcB_uND1ytf-_xRsMGNHAg",
+      "name": "Viking Tom",
+      "viewers": 113,
+      "title": "GTA VI Live Stream",
+      "url": "https://www.youtube.com/watch?v=jLK0nZgyVuU",
+      "live": true
+    },
+    {
+      "platform": "youtube",
+      "channel": "https://www.youtube.com/channel/UCdfmjc0qh0Rr4gYTLfvu2HQ",
+      "name": "Drywest",
+      "viewers": 51,
+      "title": "\ud83d\udd34 GTA VI RELEASE Countdown LIVE! (Grand Theft Auto VI: All Time Zones)",
+      "url": "https://www.youtube.com/watch?v=YKcDoZAt5Fg",
+      "live": true
+    }
+  ],
+  "saved_to": "D:\\work\\clipping\\agent\\clip-agents\\data\\streamers\\gta-vi_2026-11-19.json"
+}

@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-21",
+  "window_days": 30,
+  "method": "youtube-public-search heuristic",
+  "topics": [
+    {
+      "topic": "gta 6 funny fails",
+      "gap_score": 7.2,
+      "demand_median_views": 42576,
+      "long_videos_seen": 20,
+      "shorts_supply": 2,
+      "shorts_median_views": 3897438,
+      "top_long": [
+        [
+          3309726,
+          "GTA 6 WTF and Funny Moments! #2",
+          "https://www.youtube.com/watch?v=dUYIMa2ifWM"
+        ],
+        [
+          1497268,
+          "GTA 6 WTF and Funny Moments! #3",
+          "https://www.youtube.com/watch?v=GMZzFJsf844"
+        ],
+        [
+          1009537,
+          "GTA 6 WTF and Funny Moments! #1",
+          "https://www.youtube.com/watch?v=IO9NlaC1yGw"
+        ]
+      ],
+      "top_shorts": [
+        [
+          7732291,
+          "Grand Theft Auto VI - Features Trailer | PS5 Games"
+        ],
+        [
+          62585,
+          "xQc gets into a FATAL CAR CRASH IN GTA 6 | xQc GTA VI"
+        ]
+      ]
+    },
+    {
+      "topic": "gta 6 police chase",
+      "gap_score": 4.6,
+      "demand_median_views": 63511,
+      "long_videos_seen": 20,
+      "shorts_supply": 12,
+      "shorts_median_views": 9,
+      "top_long": [
+        [
+          5287722,
+          "GTA 6 – CRAZY 5-Star Police Chase & Rampage at Vice Ocean Beach!",
+          "https://www.youtube.com/watch?v=8-DRGbQ1IXc"
+        ],
+        [
+          1241301,
+          "GTA 6 Open World Police Chase Gameplay – Chaos in the Leonida Keys! | INSANE Police Chase on PS5 Pro",
+          "https://www.youtube.com/watch?v=9TLwyuGDSmI"
+        ],
+        [
+          1150565,
+          "Can a TANK Survive a 6-STAR Police Chase in GTA 6? | PS5 Pro Gameplay",
+          "https://www.youtube.com/watch?v=-UuHA1h-Cf8"
+        ]
+      ],
+      "top_shorts": [
+        [
+          39,
+          "GTA 6 One Night. One Mustang. One Crazy Police Chase! 🚔🏎️ #Shorts #gta6 #gta #gta5 "
+        ],
+        [
+          28,
+          "🚨🏎️ PLAYBOYRICH GONE WILD IN GTA 6! 💰🔥 #shorts #viral #trending"
+        ],
+        [
+          21,
+          "GTA 6 — INSANE POLICE CHASE! 🚔🔥 #gta6  #shorts"
+        ]
+      ]
+    }
+  ]
+}

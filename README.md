@@ -59,6 +59,13 @@ output/2026-11-18/valorant/
 └─ 02_.../
 ```
 
+## 🔎 Topic-gap clips (separate skills, they do not touch /clip-run)
+```
+/search-creator-insight "GTA RP" limit=10                          suggests topic gaps and trends (public sources, no login); you choose how many
+/tiktok-creator-insight "bank heist negotiation" "police chase" clips_per_video=3 videos=2
+```
+`tiktok-creator-insight` finds regular (non-live) YouTube videos from your **saved streamers** about each topic, picks the matching moments, edits them with animated text (hook animation, key-phrase overlays, word captions) and writes `output/insight/<date>/<topic>/`. Both skills never post, upload or log in.
+
 ## 🤖 The agent team
 | Step | Agent | What it does |
 |---|---|---|
@@ -91,10 +98,15 @@ ViralCutter, Reelsaw, OpenShorts and AutoClip can run as full apps on a PC with 
 | `use_live_recording` | true | record live streams (streamlink) |
 | `live_record_minutes` | 45 | minutes to record per live stream |
 | `max_vod_hours` | 4 | how much of a VOD to scan |
+| `fill_from_same_source` | true | if too few good moments come from different sources, cut more DIFFERENT moments from the same live or VOD to reach `clips_per_run` |
+| `max_clips_per_source` | 6 | cap per source during that fill (normally 4 per streamer) |
+| `min_gap_between_same_source_clips_s` | 120 | minimum distance between two clips of the same source |
 | `clip_seconds` | 15 / 35 / 59 | min / ideal / max clip length |
 | `whisper_model` | base | `small` gives better captions but runs slower (run `bin/py tools/doctor.py --get-model small`) |
 | `default_layout` | split | split, blur, crop, facetrack or letterbox |
 | `cleanup_sources_after_run` | true | delete big source files after a run |
+| `caption_style` | editorial | subtitle design: `editorial`, `poster`, `kinetic` or `classic` (fonts in `assets/fonts/`) |
+| `delete_run_folder_after_run` | true | delete the whole `runs/<id>` folder once the clips are in `output/` |
 
 Games, aliases and **streamer watchlists** live in `config/games.json`. The scout fills the watchlists automatically, and you can add your own favourites:
 ```

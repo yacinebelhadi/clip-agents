@@ -25,6 +25,7 @@ from pathlib import Path
 
 import numpy as np
 
+import runmode
 from common import emit, exe, log, settings, write_json
 
 SR = 8000
@@ -35,7 +36,7 @@ HYPE = [r"let'?s go+", r"oh my god", r"no way", r"what the", r"wtf", r"holy", r"
 
 def loudness_curve(audio: Path) -> np.ndarray:
     """Per-second RMS loudness in dB, streamed so multi-hour files fit in memory."""
-    proc = subprocess.Popen([exe("ffmpeg"), "-v", "error", "-i", str(audio), "-ac", "1", "-ar", str(SR),
+    proc = subprocess.Popen([exe("ffmpeg"), "-v", "error", "-threads", "2", "-i", str(audio), "-ac", "1", "-ar", str(SR),
                              "-f", "s16le", "-"], stdout=subprocess.PIPE)
     out = []
     chunk = SR * 2 * 60  # 60 s of int16
@@ -87,33 +88,58 @@ def pick_peaks(score: np.ndarray, top: int, gap: int, edge: int) -> list[int]:
 _MODEL = {}
 
 
+def _devices() -> list[tuple[str, str]]:
+    """GPU first when settings.use_gpu and CUDA is present, CPU always as fallback."""
+    import runmode
+    opts = []
+    if settings().get("use_gpu", True) and runmode.current()["whisper_device"] == "cuda":
+        opts.append(("cuda", "float16"))
+    opts.append(("cpu", "int8"))
+    return opts
+
+
+def _load(src: str, **kw):
+    from faster_whisper import WhisperModel
+    err = None
+    for device, ctype in _devices():
+        try:
+            if device == "cuda":
+                runmode.cuda_dll_dirs()
+            m = WhisperModel(src, device=device, compute_type=ctype,
+                             cpu_threads=runmode.current()["cpu_threads"], **kw)
+            list(m.transcribe(np.zeros(16000, dtype=np.float32), language="en")[0])  # warm-up: DLLs load here
+            log(f"faster-whisper on {device} ({ctype}) {runmode.tag()}")
+            return m
+        except Exception as e:  # noqa: BLE001  (missing CUDA/cuDNN dlls -> try CPU)
+            log(f"whisper {device} failed: {e}")
+            err = e
+    raise err
+
+
 def whisper(model: str):
     if model not in _MODEL:
-        from faster_whisper import WhisperModel
-        log(f"loading faster-whisper '{model}' (cpu int8)")
+        log(f"loading faster-whisper '{model}'")
         local = Path(__file__).resolve().parent.parent / "models" / f"whisper-{model}"
         if (local / ".complete").exists():
-            _MODEL[model] = WhisperModel(str(local), device="cpu", compute_type="int8")
+            _MODEL[model] = _load(str(local))
             return _MODEL[model]
         try:  # cached copy first: avoids a slow/blocked HuggingFace network check
-            _MODEL[model] = WhisperModel(model, device="cpu", compute_type="int8", local_files_only=True)
+            _MODEL[model] = _load(model, local_files_only=True)
         except Exception:  # noqa: BLE001
             log("model not cached yet -> downloading once")
-            _MODEL[model] = WhisperModel(model, device="cpu", compute_type="int8")
+            _MODEL[model] = _load(model)
     return _MODEL[model]
 
 
 def transcribe(media: Path, model: str, lang: str | None, start: float | None = None,
                end: float | None = None) -> dict:
     """Transcribe a file (or a [start,end] window of it). Times are absolute in the file."""
-    src = media
-    tmp = None
+    cmd = [exe("ffmpeg"), "-v", "error", "-nostdin", "-threads", "2"]
     if start is not None:
-        tmp = media.parent / f".win_{int(start)}_{int(end)}.wav"
-        subprocess.run([exe("ffmpeg"), "-v", "error", "-y", "-ss", str(start), "-to", str(end), "-i", str(media),
-                        "-ac", "1", "-ar", "16000", str(tmp)], check=True)
-        src = tmp
-    segs, info = whisper(model).transcribe(str(src), language=None if lang in (None, "auto") else lang,
+        cmd += ["-ss", str(start), "-to", str(end)]
+    cmd += ["-i", str(media), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"]
+    audio = np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, dtype=np.float32)
+    segs, info = whisper(model).transcribe(audio, language=None if lang in (None, "auto") else lang,
                                            word_timestamps=True, vad_filter=True, beam_size=1)
     off = start or 0.0
     words, segments = [], []
@@ -121,8 +147,6 @@ def transcribe(media: Path, model: str, lang: str | None, start: float | None = 
         segments.append({"start": round(s.start + off, 2), "end": round(s.end + off, 2), "text": s.text.strip()})
         for w in s.words or []:
             words.append({"start": round(w.start + off, 2), "end": round(w.end + off, 2), "word": w.word.strip()})
-    if tmp:
-        tmp.unlink(missing_ok=True)
     return {"language": info.language, "segments": segments, "words": words}
 
 
@@ -186,6 +210,7 @@ def main():
     s.set_defaults(fn=cmd_scan)
     s = sub.add_parser("transcribe"); s.add_argument("--media", required=True); s.add_argument("--out", required=True)
     s.add_argument("--model"); s.add_argument("--lang", default="auto"); s.set_defaults(fn=cmd_transcribe)
+    import runmode; runmode.apply_priority(); log(runmode.tag())
     a = p.parse_args(); a.fn(a)
 
 

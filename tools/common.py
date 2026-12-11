@@ -199,4 +199,4 @@ def ffprobe_duration(path: Path) -> float:
 
 def emit(obj) -> None:
     """Print a JSON result on stdout (agents parse this)."""
-    print(json.dumps(obj, indent=2, ensure_ascii=False))
+    print(json.dumps(obj, indent=2, ensure_ascii=True))

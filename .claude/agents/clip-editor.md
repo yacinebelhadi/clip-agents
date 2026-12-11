@@ -33,7 +33,7 @@ Working dir: the `clipping` folder (project root, already the current directory)
    - `punches`: a punch of about 0.8 s at `peak_at - start + 4 - trim[0]`, plus at most one more on a second beat. Never stack punches back to back.
    - `language` from the script's `caption_language`.
    - `highlight`: pick a colour that pops against this game's palette, e.g. `#FFE400` yellow, `#00F0FF` cyan, `#FF3B3B` red.
-4. **Render:** `bin/py tools/render.py clip --video RUN_DIR/sections/<id>.mp4 --spec RUN_DIR/specs/<id>.json --out RUN_DIR/renders/<id>`.
+4. **Render:** `bin/py tools/render.py clip --video RUN_DIR/sections/<id>.mp4 --spec RUN_DIR/specs/<id>.json --out RUN_DIR/renders/<id>`. The run mode in `data/mode.json` picks the encoder (NVENC on the GPU) and the CPU thread limit by itself. Render **one clip at a time** and never start your own parallel renders; the orchestrator handles parallelism only in `gpu+cpu` mode. Start each progress line with `[mode: <MODE>]`.
 5. **Self-check:** extract 3 frames from `RUN_DIR/renders/<id>/clip.mp4` with `render.py frames` and Read them.
    - Is the facecam framed (no half face)?
    - Are the captions readable and not covering the action?
@@ -49,3 +49,10 @@ Working dir: the `clipping` folder (project root, already the current directory)
 - **This system is 100% free.** Never call paid services: no OpusClip, Higgsfield, fal, Kling, Runway, ElevenLabs or any other paid OpenMontage provider, and no API that costs credits. Only local tools (ffmpeg, faster-whisper, yt-dlp, streamlink), free OpenMontage composition (Remotion, HyperFrames) and the free repos in `vendor/`.
 
 Write `RUN_DIR/05_renders.json`: `{"renders": {"c01": {"clip": "...", "cover": "...", "layout": "split", "retries": 0, "notes": "..."}}}`.
+
+## Subtitle design (always)
+- Set `style` in every spec: `editorial` (default), `poster` (loud gaming moments) or `kinetic` (fast action). Use `settings.caption_style` unless the content clearly calls for another; keep one style per batch so the account looks consistent. Do **not** set `caption_font`.
+- `hook_anim`: `stagger` (default), `slide`, `bounce` or `pop`. Add 0-2 `overlays` on real beats only.
+- Pick `highlight` only when the style accent clashes with the footage.
+- For ideas on pacing, safe areas and caption animation, read the installed `tiktok-video-skills` plugin skills (`caption-animation`, `short-form-video`) if available. Their Remotion pipeline is optional; `tools/render.py` is the renderer here.
+- Frame-check that text stays inside the centre 80% width and clear of the bottom ~280 px.

@@ -19,12 +19,19 @@ Spec JSON (written by the clip-editor agent):
   "focus_x": 0.5,                      # horizontal focus 0..1 for crop / split gameplay
   "hook": "HE DIDN'T SEE THE 5TH GUY",  # top title for the first hook_seconds
   "hook_seconds": 3.0,
+  "hook_margin_v": 170,                # px from top for the hook card (move it off the facecam)
   "captions": true, "caption_font": "Arial Black", "highlight": "#FFE400",
   "caption_y": 0.62,                   # vertical position of captions (0 top .. 1 bottom)
   "words_per_line": 3,
+  "style": "editorial",                # editorial | poster | kinetic | classic (default: settings caption_style);
+                                       # omit caption_font; "highlight" overrides the style accent; hook_anim may be "stagger"
+  "hook_anim": "pop",                  # pop | slide | bounce  (how the hook title enters)
+  "overlays": [{"text": "WAIT FOR IT", "start": 1.0, "end": 3.0, "anim": "slam", "y": 0.30,
+                "size": 110, "color": "#FFE400"}],   # animated key-phrase text: slam | rise | pop | fade
   "punches": [[11.2, 12.0], [30.5, 31.3]],   # zoom punch-ins (seconds, after trim)
   "punch_zoom": 1.18,
-  "language": "auto"
+  "language": "auto",
+  "words_file": "runs/<run>/specs/c01.words.json"   # optional corrected word timestamps (trimmed timeline)
 }
 """
 from __future__ import annotations
@@ -73,6 +80,40 @@ def esc(text: str) -> str:
     return text.replace("\\", "").replace("{", "(").replace("}", ")").replace("\n", " ")
 
 
+_PROF = ("FUCK", "SHIT", "BITCH", "ASS", "DAMN", "HELL", "DICK", "PISS", "PUTAIN", "PUTE", "MERDE", "SALOPE", "CONNARD", "CONNASSE", "ENCUL", "BORDEL", "NIQUE", "FOUTRE", "CHIER", "BATARD", "GUEULE", "ENFOIR", "CONNE")
+_PROF_EXACT = ("ASS", "HELL", "DAMN", "DICK", "PISS", "CONNE")  # too short for prefix matching ("ASSURE")
+
+
+def mask_profanity(w: str) -> str:
+    base = w.strip("'")
+    if len(base) > 2 and base[1] in "'’":  # French elision: L'ENCULE
+        base = base[2:]
+    for p in _PROF:
+        if base in (p, p + "S") or (p not in _PROF_EXACT and base.startswith(p)):
+            return w[0] + "*" * (len(w) - 1)
+    return w
+
+
+def apply_word_fixes(tr: dict, fixes: dict) -> dict:
+    """Spec "word_fixes": {"flom": "fl0m", "nothing": "n0thing"} -- whole-word, case-insensitive.
+    Applied to word timestamps and segment text so transcript.json carries the fixes too."""
+    if not fixes:
+        return tr
+    import re
+    low = {k.lower(): v for k, v in fixes.items()}
+    for w in tr.get("words", []):
+        core = w["word"].strip(",.?!\"'")
+        if core.lower() in low:
+            w["word"] = w["word"].replace(core, low[core.lower()]) if low[core.lower()] else ""
+    tr["words"] = [w for w in tr.get("words", []) if w["word"].strip(",.?!\"'")]  # "" value = drop word
+    for s in tr.get("segments", []):
+        for k, v in low.items():
+            s["text"] = re.sub(r"\b" + re.escape(k) + r"\b", v, s["text"], flags=re.I)
+        s["text"] = re.sub(r"\s+([,.?!])", r"\1", re.sub(r"\s{2,}", " ", s["text"])).strip()
+    tr["word_fixes"] = fixes
+    return tr
+
+
 def build_ass(words: list[dict], spec: dict, duration: float) -> str:
     font = spec.get("caption_font", "Arial Black")
     hl = ass_color(spec.get("highlight", "#FFE400"))
@@ -85,17 +126,55 @@ def build_ass(words: list[dict], spec: dict, duration: float) -> str:
         "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, "
         "MarginR, MarginV, Encoding",
         f"Style: Cap,{font},92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,7,3,2,60,60,{margin_v},1",
-        f"Style: Hook,{hook_font},78,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,-1,0,0,0,100,100,0,0,3,22,0,8,70,70,170,1",
+        f"Style: Hook,{hook_font},78,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,-1,0,0,0,100,100,0,0,3,22,0,8,70,70,{int(spec.get('hook_margin_v', 170))},1",
         "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
     hook = (spec.get("hook") or "").strip()
     if hook:
         hs = float(spec.get("hook_seconds", 3.0))
-        lines.append(f"Dialogue: 1,{ts(0)},{ts(min(hs, duration))},Hook,,0,0,0,,"
-                     f"{{\\fad(120,200)\\fscx92\\fscy92\\t(0,140,\\fscx100\\fscy100)}}{esc(hook.upper())}")
+        anim = spec.get("hook_anim", "pop")
+        hm = int(spec.get("hook_margin_v", 170))
+        tags = {
+            "slide": f"{{\\an8\\move(-600,{hm},{W // 2},{hm},0,240)\\fad(0,200)}}",
+            "bounce": "{\\fad(80,200)\\fscx60\\fscy60\\t(0,170,\\fscx115\\fscy115)\\t(170,320,\\fscx100\\fscy100)}",
+        }.get(anim, "{\\fad(120,200)\\fscx92\\fscy92\\t(0,140,\\fscx100\\fscy100)}")
+        lines.append(f"Dialogue: 1,{ts(0)},{ts(min(hs, duration))},Hook,,0,0,0,,{tags}{esc(hook.upper())}")
+    ovs = [o for o in (spec.get("overlays") or []) if o.get("text")]
+    if ovs:
+        lines.insert(lines.index("[Events]") - 1,
+                     f"Style: Ovl,{font},110,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,8,3,5,60,60,0,1")
+    for o in ovs:
+        o0, o1 = float(o.get("start", 0.0)), min(float(o.get("end", 2.5)), duration)
+        if o1 <= o0:
+            continue
+        y = int(H * float(o.get("y", 0.30)))
+        sz, col = int(o.get("size", 110)), ass_color(o.get("color", "#FFE400"))
+        base = f"\\an5\\fs{sz}\\c{col}"
+        a = o.get("anim", "slam")
+        if a == "rise":
+            t = f"{{{base}\\move({W // 2},{y + 90},{W // 2},{y},0,260)\\fad(180,200)}}"
+        elif a == "pop":
+            t = f"{{{base}\\pos({W // 2},{y})\\fad(100,180)\\fscx70\\fscy70\\t(0,150,\\fscx110\\fscy110)\\t(150,260,\\fscx100\\fscy100)}}"
+        elif a == "fade":
+            t = f"{{{base}\\pos({W // 2},{y})\\fad(250,250)}}"
+        else:  # slam: big -> normal with a quick fade-in
+            t = f"{{{base}\\pos({W // 2},{y})\\fscx220\\fscy220\\alpha&HFF&\\t(0,140,\\fscx100\\fscy100\\alpha&H00&)\\fad(0,150)}}"
+        lines.append(f"Dialogue: 2,{ts(o0)},{ts(o1)},Ovl,,0,0,0,,{t}{esc(str(o['text']).upper())}")
+    card = spec.get("context_card")  # {"text", "start", "end", "margin_v"}: one-line context box
+    if card and card.get("text"):
+        lines.insert(lines.index("[Events]") - 1,
+                     f"Style: Card,{card.get('font', font)},{int(card.get('size', 54))},&H00FFFFFF,&H00FFFFFF,&H00000000,&HB4000000,-1,0,0,0,100,100,0,0,3,18,0,8,"
+                     f"80,80,{int(card.get('margin_v', 300))},1")
+        c0, c1 = float(card.get("start", 0.0)), min(float(card.get("end", 3.0)), duration)
+        lines.append(f"Dialogue: 1,{ts(c0)},{ts(c1)},Card,,0,0,0,,{{\\fad(150,200)}}{esc(card['text'])}")
     if spec.get("captions", True) and words:
         n = max(1, int(spec.get("words_per_line", 3)))
-        groups = [words[i:i + n] for i in range(0, len(words), n)]
+        groups: list[list[dict]] = []
+        for w in words:  # n words per line; a pause also starts a new line so old text doesn't linger
+            if groups and len(groups[-1]) < n and w["start"] - groups[-1][-1]["end"] <= 1.2:
+                groups[-1].append(w)
+            else:
+                groups.append([w])
         for gi, g in enumerate(groups):
             g_end = groups[gi + 1][0]["start"] if gi + 1 < len(groups) else g[-1]["end"] + 0.3
             g_end = min(g_end, g[-1]["end"] + 0.6)
@@ -106,7 +185,7 @@ def build_ass(words: list[dict], spec: dict, duration: float) -> str:
                     continue
                 parts = []
                 for wj, w2 in enumerate(g):
-                    word = esc(w2["word"].upper().strip(",.?!"))
+                    word = esc(mask_profanity(w2["word"].upper().strip(",.?!")))
                     parts.append(f"{{\\c{hl}\\fscx112\\fscy112}}{word}{{\\c&H00FFFFFF&\\fscx100\\fscy100}}"
                                  if wj == wi else word)
                 pop = "{\\fscx88\\fscy88\\t(0,90,\\fscx100\\fscy100)}" if wi == 0 else ""
@@ -127,7 +206,7 @@ def layout_graph(spec: dict, sw: int, sh: int) -> str:
                 f"[b]scale=-2:{gh},crop={W}:{gh}:(iw-{W})*{fx}:0[game];"
                 f"[cam][game]vstack=inputs=2,setsar=1[v0]")
     if layout == "crop":
-        return f"[0:v]fps=30,scale=-2:{H},crop={W}:{H}:(iw-{W})*{fx}:0,setsar=1[v0]"
+        return f"[0:v]fps=30,scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}:(iw-{W})*{fx}:(ih-{H})*0.5,setsar=1[v0]"
     if layout == "letterbox":
         return f"[0:v]fps=30,scale={W}:-2,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:black,setsar=1[v0]"
     # blur (default): enlarged gameplay over a blurred, darkened fill
@@ -157,10 +236,11 @@ def cmd_clip(a):
 
     # 1) trimmed working copy (accurate seek, re-encode once)
     work = out / "_trim.mp4"
-    cmd = [exe("ffmpeg"), "-v", "error", "-y"]
+    import runmode
+    cmd = [exe("ffmpeg"), "-v", "error", "-y", *runmode.thread_args()]
     if trim:
         cmd += ["-ss", f"{trim[0]:.2f}", "-to", f"{trim[1]:.2f}"]
-    cmd += ["-i", str(src), "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-c:a", "aac", "-b:a", "192k", str(work)]
+    cmd += ["-i", str(src), *runmode.video_args(16), "-c:a", "aac", "-b:a", "192k", str(work)]
     run(cmd)
     dur = ffprobe_duration(work)
 
@@ -178,20 +258,34 @@ def cmd_clip(a):
     # 2) captions from word timestamps of the trimmed clip
     words = []
     if spec.get("captions", True):
-        from moments import transcribe
-        from common import settings
-        tr = transcribe(work, spec.get("whisper_model") or settings().get("whisper_model", "base"),
-                        spec.get("language", "auto"))
+        if spec.get("words_file"):  # hand-corrected transcript of the trimmed clip
+            tr = read_json(Path(spec["words_file"]))
+        else:
+            from moments import transcribe
+            from common import settings
+            tr = transcribe(work, spec.get("whisper_model") or settings().get("whisper_model", "base"),
+                            spec.get("language", "auto"))
+        tr = apply_word_fixes(tr, spec.get("word_fixes") or {})
         words = tr["words"]
         write_json(out / "transcript.json", tr)
-    (out / "subs.ass").write_text(build_ass(words, spec, dur), encoding="utf-8")
+    from common import settings as _settings
+    style = spec.get("style") or _settings().get("caption_style", "editorial")
+    import captions
+    if style in captions.STYLES:
+        import shutil
+        (out / "subs.ass").write_text(captions.build(words, spec, dur, style), encoding="utf-8")
+        shutil.copytree(captions.FONT_DIR, out / "_fonts", dirs_exist_ok=True)
+        ass_filter = "ass=subs.ass:fontsdir=_fonts"
+    else:  # "classic"
+        (out / "subs.ass").write_text(build_ass(words, spec, dur), encoding="utf-8")
+        ass_filter = "ass=subs.ass"
 
     # 3) compose
     graph = ";".join([layout_graph(spec, sw, sh), punch_graph(spec),
-                      "[v1]ass=subs.ass,format=yuv420p[v]"])
+                      f"[v1]{ass_filter},format=yuv420p[v]"])
     final = out / "clip.mp4"
-    run([exe("ffmpeg"), "-v", "error", "-y", "-i", work.name, "-filter_complex", graph, "-map", "[v]", "-map", "0:a?",
-         "-c:v", "libx264", "-preset", spec.get("preset", "veryfast"), "-crf", "19", "-r", "30",
+    run([exe("ffmpeg"), "-v", "error", "-y", *runmode.thread_args(), "-i", work.name, "-filter_complex", graph, "-map", "[v]", "-map", "0:a?",
+         *runmode.video_args(19, spec.get("preset", "veryfast")), "-r", "30",
          "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-movflags", "+faststart",
          final.name], cwd=out)
 
@@ -200,8 +294,12 @@ def cmd_clip(a):
     run([exe("ffmpeg"), "-v", "error", "-y", "-ss", f"{t_cover:.2f}", "-i", final.name, "-frames:v", "1",
          "-q:v", "2", "cover.jpg"], cwd=out)
     work.unlink(missing_ok=True)
+    if (out / "_fonts").is_dir():
+        import shutil
+        shutil.rmtree(out / "_fonts", ignore_errors=True)
+    spec = {**spec, "style": style}
     write_json(out / "spec.json", spec)
-    log(f"rendered {final}")
+    log(f"rendered {final} {runmode.tag()} encoder={runmode.current()['video_encoder']}")
     emit({"clip": str(final), "cover": str(out / "cover.jpg"), "duration": ffprobe_duration(final),
           "words": len(words), "layout": spec.get("layout", "blur")})
 
@@ -213,6 +311,7 @@ def main():
     s.add_argument("--count", type=int, default=4); s.set_defaults(fn=cmd_frames)
     s = sub.add_parser("clip"); s.add_argument("--video", required=True); s.add_argument("--spec", required=True)
     s.add_argument("--out", required=True); s.set_defaults(fn=cmd_clip)
+    import runmode; runmode.apply_priority(); log(runmode.tag())
     a = p.parse_args(); a.fn(a)
 
 

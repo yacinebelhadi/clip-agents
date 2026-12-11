@@ -46,13 +46,26 @@ def cmd_audio(a):
     cmd = [exe("yt-dlp"), "--no-warnings", "--no-playlist", "-f", "bestaudio/worst",
            "-x", "--audio-format", "m4a", "--audio-quality", "5",
            "--ffmpeg-location", str(Path(exe("ffmpeg")).parent), "-o", str(out / f"{name}.%(ext)s")]
-    offset = 0
-    if dur and a.max_hours and dur > a.max_hours * 3600:
-        span = int(a.max_hours * 3600)
-        offset = int(dur - span) if a.from_end else 0
-        cmd += ["--download-sections", f"*{offset}-{offset + span}"]
-        log(f"VOD is {dur/3600:.1f}h; analysing {a.max_hours}h window starting at {offset}s")
-    run(cmd + [a.url], timeout=6 * 3600)
+    offset, span = 0, 0
+    if dur:
+        span = int(min(a.max_hours * 3600, dur)) if a.max_hours else int(dur)
+        if a.start is not None:
+            offset = int(max(0, min(a.start, dur - 60)))
+        elif a.from_end:
+            offset = int(dur - span)
+        span = int(min(span, dur - offset))
+    if dur and (offset > 0 or span < dur):
+        # Whole low-bitrate audio + local cut: yt-dlp --download-sections crawls at ~2x realtime
+        # on long VODs, while a full audio download takes minutes.
+        log(f"VOD is {dur/3600:.1f}h; analysing {span/3600:.1f}h window starting at {offset}s")
+        full = out / f"{name}_full.%(ext)s"
+        run(cmd[:-2] + ["-o", str(full), a.url], timeout=6 * 3600)
+        src = next(out.glob(f"{name}_full.*"))
+        run([exe("ffmpeg"), "-v", "error", "-y", "-ss", str(offset), "-t", str(span), "-i", str(src),
+             "-c", "copy", str(target)])
+        src.unlink(missing_ok=True)
+    else:
+        run(cmd + [a.url], timeout=6 * 3600)
     emit({"audio": str(target), "offset": offset, "duration": ffprobe_duration(target), "meta": m, "url": a.url})
 
 
@@ -69,8 +82,9 @@ def cmd_section(a):
 def cmd_local_section(a):
     """Cut a section from a local file (e.g. a live recording)."""
     outp = Path(a.out); outp.parent.mkdir(parents=True, exist_ok=True)
-    run([exe("ffmpeg"), "-y", "-ss", str(a.start), "-to", str(a.end), "-i", a.input,
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-b:a", "192k", str(outp)])
+    import runmode
+    run([exe("ffmpeg"), "-y", *runmode.thread_args(), "-ss", str(a.start), "-to", str(a.end), "-i", a.input,
+         *runmode.video_args(18), "-c:a", "aac", "-b:a", "192k", str(outp)])
     emit({"video": str(outp), "start": a.start, "end": a.end, "duration": ffprobe_duration(outp)})
 
 
@@ -105,13 +119,37 @@ def cmd_file(a):
 
 
 def cmd_seen(a):
+    """seen=True only when the whole VOD was scanned; partly scanned VODs list the free ranges."""
     led = read_json(LEDGER, {}) or {}
-    emit({"url": a.url, "seen": a.url in led, "info": led.get(a.url)})
+    info = led.get(a.url)
+    if not info:
+        emit({"url": a.url, "seen": False, "info": None})
+        return
+    scanned, dur = info.get("scanned"), info.get("duration")
+    if not scanned or not dur:  # old entries: treated as fully scanned
+        emit({"url": a.url, "seen": True, "info": info})
+        return
+    free, pos = [], 0.0
+    for s, e in sorted(scanned):
+        if s - pos > 1800:  # gaps under 30 min are not worth a rescan
+            free.append([pos, s])
+        pos = max(pos, e)
+    if dur - pos > 1800:
+        free.append([pos, dur])
+    emit({"url": a.url, "seen": not free, "unscanned": free, "info": info,
+          "hint": "use --offset/--from-end to scan an unscanned range" if free else None})
 
 
 def cmd_mark(a):
     led = read_json(LEDGER, {}) or {}
-    led[a.url] = {"run": a.run, "at": now_iso()}
+    prev = led.get(a.url, {})
+    entry = {"run": a.run, "at": now_iso()}
+    if a.scanned:  # e.g. "0-8202"; ranges accumulate across runs
+        s, e = (float(x) for x in a.scanned.split("-"))
+        entry["scanned"] = sorted(prev.get("scanned", []) + [[s, e]])
+    if a.duration or prev.get("duration"):
+        entry["duration"] = a.duration or prev.get("duration")
+    led[a.url] = entry
     write_json(LEDGER, led)
     emit({"marked": a.url})
 
@@ -121,6 +159,7 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("audio"); s.add_argument("--url", required=True); s.add_argument("--out", required=True)
     s.add_argument("--max-hours", type=float, default=4); s.add_argument("--from-end", action="store_true")
+    s.add_argument("--start", type=float, help="start the window here (seconds), e.g. an unscanned range from 'seen'")
     s.set_defaults(fn=cmd_audio)
     s = sub.add_parser("section"); s.add_argument("--url", required=True); s.add_argument("--start", type=float, required=True)
     s.add_argument("--end", type=float, required=True); s.add_argument("--out", required=True)
@@ -134,7 +173,10 @@ def main():
     s.set_defaults(fn=cmd_file)
     s = sub.add_parser("seen"); s.add_argument("--url", required=True); s.set_defaults(fn=cmd_seen)
     s = sub.add_parser("mark"); s.add_argument("--url", required=True); s.add_argument("--run", required=True)
+    s.add_argument("--scanned", help="seconds range actually scanned, e.g. 0-10800")
+    s.add_argument("--duration", type=float, help="full VOD length in seconds")
     s.set_defaults(fn=cmd_mark)
+    import runmode; runmode.apply_priority(); log(runmode.tag())
     a = p.parse_args(); a.fn(a)
 
 

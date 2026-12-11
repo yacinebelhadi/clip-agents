@@ -1,21 +1,28 @@
 {
   "clips_per_run": 6,
+  "mode": "auto",
+  "auto_mode": {
+    "gpu_from_clips": 7,
+    "gpu_cpu_from_clips": 13
+  },
+  "use_gpu": true,
+  "local_ai_model": "qwen3:8b",
   "max_streamers_per_run": 4,
   "vods_per_streamer": 1,
-  "max_vod_hours": 4,
+  "max_vod_hours": 3,
   "use_live_recording": true,
-  "live_record_minutes": 45,
-  "max_parallel_live_recordings": 2,
+  "live_record_minutes": 60,
+  "max_parallel_live_recordings": 3,
   "candidates_per_source": 12,
-  "min_moment_score": 4,
+  "min_moment_score": 5,
   "clip_seconds": {
-    "min": 15,
-    "ideal": 35,
-    "max": 59
+    "min": 60,
+    "ideal": 75,
+    "max": 110
   },
   "whisper_model": "base",
   "caption_language": "auto",
-  "default_layout": "split",
+  "default_layout": "crop",
   "source_platforms": [
     "twitch",
     "youtube",
@@ -30,5 +37,13 @@
   "skip_already_processed": true,
   "cleanup_sources_after_run": true,
   "max_wall_time_minutes": 180,
-  "free_only": true
+  "free_only": true,
+  "publish": {
+    "max_per_day": 2
+  },
+  "fill_from_same_source": true,
+  "max_clips_per_source": 6,
+  "min_gap_between_same_source_clips_s": 120,
+  "caption_style": "editorial",
+  "delete_run_folder_after_run": true
 }
